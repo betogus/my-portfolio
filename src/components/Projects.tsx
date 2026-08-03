@@ -7,6 +7,9 @@ import LlantenAlmacen from "../assets/projects/Llanten almacen.webp";
 import RenovaTuVestidor from "../assets/projects/renovatuvestidor.webp";
 import Backend from "../assets/projects/backend.webp";
 import StefEstudioCreativo from "../assets/projects/stefestudiocreativo.webp";
+import ApoloStudio from "../assets/projects/apolostudio.webp";
+import ConvexaDigital from "../assets/projects/convexadigital.webp";
+import CaroAltomonte from "../assets/projects/caroaltomonte.webp";
 import GreenTech from "../assets/projects/greentech.webp";
 
 interface ProjectData {
@@ -18,6 +21,27 @@ interface ProjectData {
 }
 
 const projects: ProjectData[] = [
+  {
+    title: "Apolo Studio",
+    description:
+      "Corporate site for a marketing agency, featuring custom design and animations. Built with Wix Studio.",
+    image: ApoloStudio,
+    demo: "https://www.apolostudioar.com/",
+  },
+  {
+    title: "Convexa Digital",
+    description:
+      "Corporate site for a marketing and digital strategy consultancy. Built with Wordpress.",
+    image: ConvexaDigital,
+    demo: "https://convexadigital.com/",
+  },
+  {
+    title: "Caro Altomonte",
+    description:
+      "Website for a recruiting consultancy specialized in AI and Deep Tech. Built with Wordpress.",
+    image: CaroAltomonte,
+    demo: "https://caroaltomonte.com/",
+  },
   {
     title: "Stef Estudio Creativo",
     description: "React Js",

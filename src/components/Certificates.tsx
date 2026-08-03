@@ -20,6 +20,8 @@ import FullStackCertificate from "../assets/certificates/Programacion Full Stack
 import ReactCertificate from "../assets/certificates/React Js (English).webp";
 import JavaJREJDKCertificate from "../assets/certificates/Java JRE y JDK.webp";
 import WordpressCertificate from "../assets/certificates/wordpress-certificate.webp";
+import N8nCertificate from '../assets/certificates/n8n certificate.jpg';
+import ClaudeCertificate from '../assets/certificates/claude certificate.jpeg';
 
 const certificates = [
   ReactNativeCertificate,
@@ -35,6 +37,8 @@ const certificates = [
   ReactCertificate,
   JavaJREJDKCertificate,
   WordpressCertificate,
+  N8nCertificate,
+  ClaudeCertificate
 ];
 
 const Certificates = () => {

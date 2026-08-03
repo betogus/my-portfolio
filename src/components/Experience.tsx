@@ -11,8 +11,8 @@ const experiences: Experience[] = [
     year: "2021",
     list: [
       "Argentina Programa course (1ºlevel) - Languages: Ruby / Javascript",
-      "ConoSur Tech course - Curso introductorio de Internet, la Web y la Programación",
-      "Soy Dalto course - autodidact - Languages: HTML / CSS / Javascript",
+      "ConoSur Tech course - Introductory course on the Internet, the Web, and Programming",
+      "Soy Dalto course - Self-taught - Languages: HTML / CSS / Javascript",
     ],
   },
   {
@@ -38,6 +38,13 @@ const experiences: Experience[] = [
     list: [
       "Software Engineer - Ensolvers company",
       "Wordpress course - Macweb"
+    ],
+  },
+  {
+    year: "2026",
+    list: [
+      "Software Engineer - Ensolvers company",
+      "Wordpress Developer - Convexa Digital (agency)"
     ],
   },
 ];

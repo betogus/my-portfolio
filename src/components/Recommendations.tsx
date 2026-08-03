@@ -12,19 +12,19 @@ const recommendations: Recommendation[] = [
     name: "Pablo Aquino (Frontend Developer Jr. | Javascript | React Js)",
     description: "Colleague at No Country",
     comment:
-      "Con Gustavo formamos parte en un proyecto de emulación laboral de NoCountry, desarrollando un sitio web, encargándonos del área de Frontend. Desde un principio estuvo comprometido con su trabajo y siempre dispuesto a ayudar. Cuenta con sólidos conocimientos y experiencia. Demostró ser una persona resolutiva, contribuyendo siempre con ideas para alcanzar los objetivos del proyecto. Fue un placer haber formado parte del mismo equipo.",
+      "Gustavo and I were part of a job-simulation project at No Country, building a website together and handling the Frontend area. From the start he was committed to his work and always willing to help. He has solid knowledge and experience. He proved to be a resourceful person, always contributing ideas to reach the project's goals. It was a pleasure being part of the same team.",
   },
   {
     name: "Natalia Potaves (Full Stack Developer | Java | Spring Boot | SQL | Laravel | Angular)",
     description: "Colleague at No Country",
     comment:
-      "Trabaje con Gustavo en el desarrollo de un proyecto en No Country.Es un profesional muy responsable, comprometido y con amplio conocimiento en el Desarrollo Front - End.Además de contar con una gran predisposición, siempre ayudar a los compañeros, ser colaborativo, empático y siempre contribuir al equipo para cumplir las metas y objetivos del proyecto.",
+      "I worked with Gustavo on a project at No Country. He is a very responsible, committed professional with extensive knowledge of Front-End development. He also shows great willingness to help teammates, being collaborative, empathetic, and always contributing to the team to meet the project's goals and objectives.",
   },
   {
     name: "Sofía Allegretti (UX UI Designer)",
     description: "Colleague at No Country",
     comment:
-      "Trabajé con Gustavo dentro de un equipo de diseño y desarrollo Web. Es un profesional comprometido y responsable, siempre estuvo dispuesto a escuchar las necesidades del quipo y a solucionar los problemas que iban surgiendo. Es una persona empática, educada y resolutiva, con conocimientos solidos de su área.",
+      "I worked with Gustavo on a web design and development team. He is a committed and responsible professional, always willing to listen to the team's needs and solve problems as they came up. He is an empathetic, polite, and resourceful person, with solid knowledge in his field.",
   },
 ];
 

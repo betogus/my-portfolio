@@ -67,7 +67,7 @@ const Contact = () => {
             </a>
             <a
               href={`https://wa.me/543515505435?text=${encodeURIComponent(
-                "Hola, quiero más información"
+                "Hi, I'd like more information"
               )}`}
               target="_blank"
               rel="noopener noreferrer"

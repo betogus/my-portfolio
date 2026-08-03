@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { CiCircleChevDown } from "react-icons/ci";
 import Home from "./components/Home";
 import About from "./components/About";
+import Services from "./components/Services";
 import Skills from "./components/Skills";
 import { motion } from "framer-motion";
 import Recommendations from "./components/Recommendations";
@@ -15,6 +16,7 @@ const secondaryColor = "#00DF70";
 
 function App() {
   const aboutRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
   const skillsRef = useRef<HTMLDivElement>(null);
   const recommendationsRef = useRef<HTMLDivElement>(null);
   const experienceRef = useRef<HTMLDivElement>(null);
@@ -53,6 +55,23 @@ function App() {
         id="about"
       >
         <About />
+        <div className="hidden md:flex justify-center pb-4">
+          <motion.button
+            onClick={() => scrollToNext(servicesRef)}
+            animate={{ y: [0, -10, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          >
+            <CiCircleChevDown color={secondaryColor} size={90} />
+          </motion.button>
+        </div>
+      </section>
+
+      <section
+        className="snap-start min-h-screen md:h-screen flex flex-col justify-between items-center px-4 md:px-12 lg:px-24 xl:px-48"
+        ref={servicesRef}
+        id="services"
+      >
+        <Services />
         <div className="hidden md:flex justify-center pb-4">
           <motion.button
             onClick={() => scrollToNext(projectRef)}

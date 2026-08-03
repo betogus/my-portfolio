@@ -19,9 +19,10 @@ const letterAnimation = {
   }),
 };
 
-const paragraph = `I am a Web Developer who specializes in both front-end and back-end
-and applications using React Js, React Native, Node Js, Express, and
-MongoDB.`;
+const paragraph = `I am a Full Stack Web Developer specialized in React, Node.js and Java / Spring Boot,
+currently building reporting tools and API features for a data-heavy SaaS platform at Ensolvers.
+I also design and develop client websites with Wordpress, WooCommerce and Wix Studio, and automate workflows with n8n and AI tools like Claude.
+Based in Córdoba, Argentina. Open to remote roles with international teams.`;
 
 const Home = () => {
   const ref = useRef(null);
