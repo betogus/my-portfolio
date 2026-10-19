@@ -23,6 +23,11 @@ const services: Service[] = [
       "Design-forward business and agency websites built with Wix Studio.",
   },
   {
+    title: "Framer Websites",
+    description:
+      "Fast, animated marketing and portfolio sites built visually with Framer.",
+  },
+  {
     title: "Workflow Automation",
     description:
       "Automations with n8n and AI-assisted tools like Claude to streamline repetitive tasks.",

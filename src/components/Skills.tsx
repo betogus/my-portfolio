@@ -56,6 +56,7 @@ const allSkills = [
   { label: "Wordpress", type: TypeSkills.OTHERS },
   { label: "WooCommerce", type: TypeSkills.OTHERS },
   { label: "Wix Studio", type: TypeSkills.OTHERS },
+  { label: "Framer", type: TypeSkills.OTHERS },
   { label: "n8n", type: TypeSkills.OTHERS },
   { label: "Claude", type: TypeSkills.OTHERS },
 ];

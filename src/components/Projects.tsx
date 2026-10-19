@@ -2,15 +2,14 @@ import { useRef, useState } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import Argumento from "../assets/projects/Argumento.webp";
 import JamGlass from "../assets/projects/Jam Glass.webp";
-import ReHouse from "../assets/projects/rehouse.webp";
 import LlantenAlmacen from "../assets/projects/Llanten almacen.webp";
 import RenovaTuVestidor from "../assets/projects/renovatuvestidor.webp";
-import Backend from "../assets/projects/backend.webp";
 import StefEstudioCreativo from "../assets/projects/stefestudiocreativo.webp";
 import ApoloStudio from "../assets/projects/apolostudio.webp";
 import ConvexaDigital from "../assets/projects/convexadigital.webp";
 import CaroAltomonte from "../assets/projects/caroaltomonte.webp";
 import GreenTech from "../assets/projects/greentech.webp";
+import CotaArquitectura from "../assets/projects/cotaarquitectura.webp";
 
 interface ProjectData {
   title: string;
@@ -21,6 +20,13 @@ interface ProjectData {
 }
 
 const projects: ProjectData[] = [
+  {
+    title: "Cota Arquitectura",
+    description:
+      "Website for an architecture studio showcasing their projects and services. Built with Framer.",
+    image: CotaArquitectura,
+    demo: "https://cotaarquitectura.framer.website/",
+  },
   {
     title: "Apolo Studio",
     description:
@@ -70,13 +76,6 @@ const projects: ProjectData[] = [
     demo: "https://betogus.github.io/coderHouse/",
   },
   {
-    title: "Re House",
-    description: "React Js / Java - Spring Boot",
-    image: ReHouse,
-    repo: "https://github.com/No-Country/c12-g21-m-java-react",
-    demo: "https://rehouseweb.onrender.com/",
-  },
-  {
     title: "Llanten Almacen",
     description: "HTML / CSS / Javascript",
     image: LlantenAlmacen,
@@ -88,12 +87,6 @@ const projects: ProjectData[] = [
     description: "React Js",
     image: RenovaTuVestidor,
     repo: "https://github.com/betogus/renovaTuVestidor/",
-  },
-  {
-    title: "Backend - Coderhouse",
-    description: "Node Js / Express",
-    image: Backend,
-    repo: "https://github.com/betogus/Backend-Coderhouse",
   },
 ];
 
@@ -148,11 +141,17 @@ const Project = () => {
                 <p className="text-[#00DF70] mb-4 text-sm sm:text-base">
                   {selectedProject.description}
                 </p>
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  className="w-full rounded-lg mb-4 max-h-64 sm:max-h-72 object-contain"
-                />
+                <div className="w-full aspect-video bg-black/20 rounded-lg mb-4 overflow-hidden flex items-center justify-center">
+                  <img
+                    src={selectedProject.image}
+                    alt={selectedProject.title}
+                    width={1024}
+                    height={576}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
                 <div className="flex flex-wrap gap-4">
                   {selectedProject.demo && (
                     <a
