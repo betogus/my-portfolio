@@ -1,135 +1,51 @@
 import { motion } from "framer-motion";
-//import emailjs from "@emailjs/browser";
-import { useRef } from "react";
+import { contact, cv, type ViewerDoc } from "../data/content";
+import { useReveal } from "../hooks/useReveal";
 
-const Contact = () => {
-  //const formRef = useRef(null);
-  //const [status, setStatus] = useState("");
-  const ref = useRef(null);
+type Props = {
+  onOpenDoc: (doc: ViewerDoc, opener: HTMLElement) => void;
+};
 
-  /* const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY; */
+const footerLink =
+  "inline-flex min-h-[44px] cursor-pointer items-center font-semibold text-white underline underline-offset-[5px]";
 
-  /* const sendEmail = (e: React.FormEvent) => {
-    e.preventDefault();
-    setStatus("Sending...");
-
-    emailjs.sendForm(serviceId, templateId, formRef.current!, publicKey).then(
-      () => {
-        setStatus("Message sent successfully!");
-        (formRef.current as unknown as HTMLFormElement).reset();
-      },
-      () => setStatus("Something went wrong. Try again.")
-    );
-  }; */
+function Contact({ onOpenDoc }: Props) {
+  const reveal = useReveal();
 
   return (
-    <div
-      ref={ref}
-      className="w-full h-screen flex flex-col px-12 justify-center overflow-hidden bg-gradient-to-b from-[#232432] to-[#1A1A22]"
-    >
-      <div className="relative z-10 w-full h-full flex flex-col md:flex-row items-center justify-center px-6 md:px-16 py-10 gap-10">
-        <motion.div
-          className="flex flex-col items-start text-left w-full md:w-1/2"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          variants={{
-            hidden: { opacity: 0, x: -30 },
-            visible: { opacity: 1, x: 0 },
-          }}
-        >
-          <h2 className="text-white text-4xl sm:text-5xl mb-4">Get in Touch</h2>
-          <p className="text-gray-300 mb-6 text-lg max-w-md">
-            I'm always looking for exciting opportunities to collaborate on new
-            projects or help solve real-world problems. Whether you have a
-            question, a proposal, or just want to connect—let's talk!
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-[#00DF70] text-[#00DF70] px-6 py-2 rounded-md hover:bg-[#00DF70]/10 transition-all"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=betogus2009@gmail.com&su=Contacto%20desde%20portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-[#00DF70] text-[#00DF70] px-6 py-2 rounded-md hover:bg-[#00DF70]/10 transition-all"
-            >
-              Email
-            </a>
-            <a
-              href={`https://wa.me/543515505435?text=${encodeURIComponent(
-                "Hi, I'd like more information"
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-[#00DF70] text-[#00DF70] px-6 py-2 rounded-md hover:bg-[#00DF70]/10 transition-all flex items-center gap-2"
-            >
-              WhatsApp
-            </a>
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-[#00DF70] text-[#00DF70] px-6 py-2 rounded-md hover:bg-[#00DF70]/10 transition-all"
-            >
-              GitHub
-            </a>
-          </div>
-        </motion.div>
-        {/*        <motion.form
-          ref={formRef}
-          onSubmit={sendEmail}
-          className="w-full md:w-1/2 p-6 flex flex-col gap-4"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
-          variants={{
-            hidden: { opacity: 0, x: 30 },
-            visible: { opacity: 1, x: 0 },
-          }}
-        >
-          <input
-            type="text"
-            name="user_name"
-            placeholder="Your Name"
-            required
-            className="p-3 bg-transparent border border-[#00DF70] text-white rounded-md"
-          />
-          <input
-            type="email"
-            name="user_email"
-            placeholder="Your Email"
-            required
-            className="p-3 bg-transparent border border-[#00DF70] text-white rounded-md"
-          />
-          <textarea
-            name="message"
-            placeholder="Your Message"
-            required
-            rows={4}
-            className="p-3 bg-transparent border border-[#00DF70] text-white rounded-md"
-          />
+    <section id="contacto" className="sobre-oscuro bg-ink text-white">
+      {/* En celular deja lugar para el botón fijo de WhatsApp. */}
+      <div className="wrap sec mobile:pb-[130px]">
+        <motion.h2 className="titulo-sec text-[clamp(40px,5.4vw,76px)]" {...reveal()}>
+          Contacto
+        </motion.h2>
+        <div className="flex flex-wrap gap-3">
+          <a className="btn btn-amarillo mobile:w-full" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
+            Escribime por WhatsApp
+          </a>
+          <a className="btn btn-borde mobile:w-full" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
+        </div>
+        <div className="flex flex-wrap gap-x-7 gap-y-2">
+          <a className={footerLink} href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className={footerLink} href={contact.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
           <button
-            type="submit"
-            className="border border-[#00DF70] text-[#00DF70] py-3 rounded-md hover:bg-[#00DF70]/10 transition-all"
+            type="button"
+            className={footerLink}
+            aria-haspopup="dialog"
+            onClick={(event) => onOpenDoc(cv, event.currentTarget)}
           >
-            Send Message
+            CV in English
           </button>
-          {status && <p className="text-sm text-gray-400 mt-2">{status}</p>}
-        </motion.form> */}
+        </div>
       </div>
-    </div>
+    </section>
   );
-};
+}
 
 export default Contact;

@@ -1,131 +1,57 @@
-import { useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
+import { experience } from "../data/content";
+import { useReveal } from "../hooks/useReveal";
 
-interface Experience {
-  year: string;
-  list: string[];
-}
-
-const experiences: Experience[] = [
-  {
-    year: "2021",
-    list: [
-      "Argentina Programa course (1ºlevel) - Languages: Ruby / Javascript",
-      "ConoSur Tech course - Introductory course on the Internet, the Web, and Programming",
-      "Soy Dalto course - Self-taught - Languages: HTML / CSS / Javascript",
-    ],
-  },
-  {
-    year: "2022",
-    list: [
-      "Web Development - Coderhouse - HTML / CSS",
-      "Javascript course - Coderhouse",
-      "React Js course - Coderhouse",
-    ],
-  },
-  {
-    year: "2023",
-    list: [
-      "App Development - Coderhouse - React Native",
-      "Backend - Coderhouse - Node / Express / MongoDB",
-      "Project simulation - No Country - React / Node",
-      "XAcademy - Santex - Angular / Node",
-      "Oracle Next Education - Java / Spring Boot",
-    ],
-  },
-  {
-    year: "2024 - 2025",
-    list: [
-      "Software Engineer - Ensolvers company",
-      "Wordpress course - Macweb"
-    ],
-  },
-  {
-    year: "2026",
-    list: [
-      "Software Engineer - Ensolvers company",
-      "Wordpress Developer - Convexa Digital (agency)"
-    ],
-  },
-];
-
-const Experience = () => {
-  const [openYear, setOpenYear] = useState<string | null>(null);
-  const ref = useRef(null);
-
-  const toggleYear = (year: string) => {
-    setOpenYear(prev => (prev === year ? null : year));
-  };
+function Experience() {
+  const reveal = useReveal();
 
   return (
-    <div  ref={ref} className="w-full flex flex-col gap-4 px-4 h-full justify-center">
-      <motion.h1
-  className="text-white text-4xl mb-10 self-start mt-8"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
-  transition={{ duration: 0.6, delay: 0.2 }}
-  variants={{
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0 },
-  }}
->
-          Experience
-        </motion.h1>
-        <motion.div
-        initial="hidden"
-        className="flex flex-col gap-6 w-full px-8 py-6"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        variants={{
-          hidden: { opacity: 0, y: 30 },
-          visible: { opacity: 1, y: 0 },
-        }}>
-      {experiences.map((exp, index) => (
-        <div
-          key={index}
-          className="bg-button rounded-xl overflow-hidden shadow-lg"
-        >
-          <button
-            onClick={() => toggleYear(exp.year)}
-            className="w-full flex justify-between items-center px-6 py-4 text-white text-xl font-bold hover:bg-[#2d2d45] transition-all"
-          >
-            {exp.year}
-            <span className="text-white text-2xl">
-              {openYear === exp.year ? "−" : "+"}
-            </span>
-          </button>
-
-          <AnimatePresence>
-            {openYear === exp.year && (
-              <motion.ul
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="overflow-hidden bg-[#191924] px-6 pb-4 pt-2"
+    <section id="experiencia" className="bg-mist">
+      <div className="wrap sec">
+        <motion.h2 className="titulo-sec" {...reveal()}>
+          Experiencia
+        </motion.h2>
+        <div className="flex flex-col gap-12">
+          {experience.map(({ year, jobs }) => (
+            <div key={year} className="grid grid-cols-[190px_minmax(0,1fr)] gap-6 mobile:grid-cols-1 mobile:gap-2">
+              <motion.h3
+                className="m-0 pt-[22px] text-[40px] font-extrabold leading-none tracking-[-0.025em] mobile:pt-0"
+                {...reveal()}
               >
-                {exp.list.map((item, i) => (
+                {year}
+              </motion.h3>
+              <ul className="lista">
+                {jobs.map((job, index) => (
                   <motion.li
-                    key={i}
-                    className="text-gray-200 text-base mt-2 list-disc ml-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.1 }}
+                    key={job.name}
+                    className="fila grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_minmax(0,1fr)] items-baseline mobile:grid-cols-1 mobile:gap-0.5"
+                    {...reveal(index)}
                   >
-                    {item}
+                    <h4 className="titulo-item">
+                      {job.url ? (
+                        <a
+                          href={job.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="-my-2 inline-block py-2 underline decoration-2 underline-offset-4"
+                        >
+                          {job.name}
+                        </a>
+                      ) : (
+                        job.name
+                      )}
+                    </h4>
+                    <p className="m-0 text-[19px] leading-[1.4]">{job.role}</p>
+                    <p className="m-0 leading-normal text-muted">{job.tools}</p>
                   </motion.li>
                 ))}
-              </motion.ul>
-            )}
-          </AnimatePresence>
-          
+              </ul>
+            </div>
+          ))}
         </div>
-      ))}
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
-};
+}
 
 export default Experience;

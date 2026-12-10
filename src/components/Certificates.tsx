@@ -1,114 +1,75 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
+import { motion } from "framer-motion";
+import { certificateGroups, type ViewerDoc } from "../data/content";
+import { useReveal } from "../hooks/useReveal";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+type Props = {
+  onOpenDoc: (doc: ViewerDoc, opener: HTMLElement) => void;
+};
 
-// Certificados
-import ReactNativeCertificate from "../assets/certificates/Desarrollo de Aplicaciones (English).webp";
-import WebDevelopmentCertificate from "../assets/certificates/Desarrollo Web (ingles).webp";
-import DevInFormationCertificate from "../assets/certificates/dev en formacion.webp";
-import EFSETCertificate from "../assets/certificates/EF SET Certificate.webp";
-import JavaAndDatabaseCertificate from "../assets/certificates/Java con Base de datos.webp";
-import JavaObjectCertificate from "../assets/certificates/Java Orientado a Objetos.webp";
-import JavascriptCertificate from "../assets/certificates/Javascript (English).webp";
-import NoCountryCertificate from "../assets/certificates/No Country.webp";
-import BackendCertificate from "../assets/certificates/Programacion Backend (English).webp";
-import FullStackCertificate from "../assets/certificates/Programacion Full Stack.webp";
-import ReactCertificate from "../assets/certificates/React Js (English).webp";
-import JavaJREJDKCertificate from "../assets/certificates/Java JRE y JDK.webp";
-import WordpressCertificate from "../assets/certificates/wordpress-certificate.webp";
-import N8nCertificate from '../assets/certificates/n8n certificate.jpg';
-import ClaudeCertificate from '../assets/certificates/claude certificate.jpeg';
+function ExpandIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 3H3v4M11 15h4v-4M3 3l5 5M15 15l-5-5" />
+    </svg>
+  );
+}
 
-const certificates = [
-  ReactNativeCertificate,
-  WebDevelopmentCertificate,
-  DevInFormationCertificate,
-  EFSETCertificate,
-  JavaAndDatabaseCertificate,
-  JavaObjectCertificate,
-  JavascriptCertificate,
-  NoCountryCertificate,
-  BackendCertificate,
-  FullStackCertificate,
-  ReactCertificate,
-  JavaJREJDKCertificate,
-  WordpressCertificate,
-  N8nCertificate,
-  ClaudeCertificate
-];
-
-const Certificates = () => {
-  const [selected, setSelected] = useState<string | null>(null);
+function Certificates({ onOpenDoc }: Props) {
+  const reveal = useReveal();
 
   return (
-    <div className="w-full py-20">
-      <motion.h2
-        className="text-white text-4xl mb-10 text-center"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Certificates
-      </motion.h2>
-
-      <Swiper
-        modules={[Navigation, Autoplay]}
-        navigation={true}
-        autoplay={{ delay: 3000, disableOnInteraction: false }}
-        loop={true}
-        spaceBetween={30}
-        breakpoints={{
-          0: { slidesPerView: 1 },
-          768: { slidesPerView: 2 },
-          1024: { slidesPerView: 3 },
-        }}
-        className="max-w-7xl mx-auto"
-      >
-        {certificates.map((src, i) => (
-          <SwiperSlide key={i}>
-            <motion.div
-              className="bg-[#2b2c40] rounded-xl overflow-hidden shadow-lg cursor-pointer hover:scale-[1.02] transition-transform"
-              whileHover={{ scale: 1.02 }}
-              onClick={() => setSelected(src)}
-            >
-              <img
-                src={src}
-                alt={`Certificate ${i}`}
-                className="w-full h-[200px] object-contain p-4"
-              />
+    <section id="certificados">
+      <div className="wrap sec">
+        <motion.h2 className="titulo-sec" {...reveal()}>
+          Certificados
+        </motion.h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-14 gap-y-12">
+          {certificateGroups.map((group, index) => (
+            <motion.div key={group.issuer} className="flex flex-col gap-2" {...reveal(index)}>
+              <h3 className="titulo-item">{group.issuer}</h3>
+              <ul className="m-0 list-none p-0">
+                {group.items.map((certificate) => (
+                  <li key={certificate.title}>
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      aria-label={`Ver certificado: ${certificate.title}`}
+                      onClick={(event) =>
+                        onOpenDoc(
+                          {
+                            title: `Certificado: ${certificate.title}, ${group.issuer}`,
+                            image: certificate.image,
+                          },
+                          event.currentTarget,
+                        )
+                      }
+                      className="flex min-h-[46px] w-full cursor-pointer items-center gap-3.5 border-b border-line-soft text-left leading-[1.35] transition-[padding,background-color] duration-200 ease-out hover:bg-yellow-soft hover:px-2.5 motion-reduce:transition-none"
+                    >
+                      <span className="flex-auto">{certificate.title}</span>
+                      <span className="text-muted">{certificate.year}</span>
+                      <span className="inline-flex">
+                        <ExpandIcon />
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-          >
-            <motion.img
-              src={selected}
-              alt="Certificado ampliado"
-              className="max-w-[90%] max-h-[90%] rounded-lg"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
-};
+}
 
 export default Certificates;

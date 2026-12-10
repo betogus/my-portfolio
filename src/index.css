@@ -2,25 +2,82 @@
 @tailwind components;
 @tailwind utilities;
 
-.custom-scroll-x {
-    scrollbar-width: thin;
-    scrollbar-color: #888 transparent;
+@layer base {
+  body {
+    @apply bg-white font-sans text-[18px] leading-normal text-ink;
   }
-  
-  .custom-scroll-x::-webkit-scrollbar {
-    height: 8px;
+
+  section[id] {
+    scroll-margin-top: 72px;
   }
-  
-  .custom-scroll-x::-webkit-scrollbar-track {
-    background: transparent;
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
-  
-  .custom-scroll-x::-webkit-scrollbar-thumb {
-    background-color: #555;
-    border-radius: 10px;
-    transition: background 0.3s;
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    @apply outline outline-[3px] outline-offset-[3px] outline-focus;
   }
-  
-  .custom-scroll-x::-webkit-scrollbar-thumb:hover {
-    background-color: #888;
+
+  /* Sin especificidad extra, para que los botones conserven su borde redondeado. */
+  :where(a, summary):focus-visible {
+    border-radius: 4px;
   }
+
+  /* Sobre fondo oscuro el foco va en blanco. */
+  .sobre-oscuro :focus-visible {
+    @apply outline-white;
+  }
+}
+
+@layer components {
+  /* Contenido de hasta 1200 px, alineado con el encabezado y el inicio. */
+  .wrap {
+    @apply px-edge;
+  }
+
+  .sec {
+    @apply flex flex-col gap-[52px] py-[104px] mobile:gap-8 mobile:py-[60px];
+  }
+
+  .titulo-sec {
+    @apply m-0 text-balance text-[clamp(36px,4.2vw,56px)] font-extrabold leading-[1.02] tracking-[-0.022em];
+  }
+
+  .titulo-item {
+    @apply m-0 text-[26px] font-bold leading-[1.15] tracking-[-0.015em];
+  }
+
+  .btn {
+    @apply inline-flex min-h-[52px] cursor-pointer items-center justify-center rounded-md px-6 text-[18px] font-bold no-underline hover:brightness-[.92] motion-safe:transition-transform motion-safe:duration-[180ms] motion-safe:ease-out motion-safe:hover:-translate-y-[3px] motion-safe:active:translate-y-0;
+  }
+
+  .btn-amarillo {
+    @apply bg-yellow text-ink;
+  }
+
+  .btn-oscuro {
+    @apply bg-ink text-white;
+  }
+
+  .btn-borde {
+    @apply border-2 border-on-dark-border bg-transparent;
+  }
+
+  .link {
+    @apply inline-flex min-h-[44px] items-center whitespace-nowrap font-bold underline decoration-2 underline-offset-[5px] hover:decoration-4;
+  }
+
+  .lista {
+    @apply m-0 list-none border-b border-line p-0;
+  }
+
+  /* Fila de lista: se pinta de amarillo suave al pasar el mouse. */
+  .fila {
+    @apply relative isolate grid gap-6 border-t border-line py-6 before:absolute before:inset-y-0 before:-inset-x-5 before:-z-10 before:origin-left before:scale-x-0 before:bg-yellow-soft before:transition-transform before:duration-300 before:ease-suave hover:before:scale-x-100 motion-reduce:before:transition-none mobile:gap-2;
+  }
+}
