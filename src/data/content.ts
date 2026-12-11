@@ -24,9 +24,8 @@ import oracleOneJavaOrientadoAObjetos from "../assets/certificates/oracle-one-ja
 
 // ---------- Contacto (definido una sola vez) ----------
 
-// TODO: confirmar el número. El CV dice +54 351 281 1582 y en Argentina
-// el enlace de WhatsApp a un celular suele llevar un 9 después del 54.
-const whatsappNumber = "543515505435";
+// Número de WhatsApp: +54 351 2811582
+const whatsappNumber = "543512811582";
 const whatsappMessage = "Hola Gustavo, vi tu portfolio y quiero hacerte una consulta.";
 
 export const contact = {
