@@ -176,11 +176,10 @@ export const projects: Project[] = [
   {
     name: "Stef Estudio Creativo",
     description: "Agencia de branding, diseño y desarrollo web.",
-    tool: "React",
+    tool: "Framer",
     image: stefEstudioCreativo,
-    url: "https://github.com/betogus/stefestudiocreativo",
-    link: "code",
-    imagePosition: "left top",
+    url: "https://stefestudiocreativo.framer.website/",
+    link: "web",
   },
 ];
 
